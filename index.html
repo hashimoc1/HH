@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Me&You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --font-size: 14px;
+            --tiffany: #0ABAB5;
+            --tiffany-light: rgba(10, 186, 181, 0.1);
+            --tiffany-medium: rgba(10, 186, 181, 0.3);
+            --font-weight-medium: 500;
+            --font-weight-normal: 400;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: var(--font-size);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* Glassmorphism Effects */
+        .glass-effect-blue {
+            background: rgba(59, 130, 246, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(147, 197, 253, 0.2);
+            box-shadow: 0 8px 32px rgba(29, 78, 216, 0.15);
+        }
+
+        .text-shadow-soft {
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Main Container */
+        .main-container {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Background */
+        .background {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%);
+        }
+
+        /* Stage Lighting Effects */
+        .lighting-effect-1 {
+            position: absolute;
+            top: 0;
+            left: 25%;
+            width: 24rem;
+            height: 24rem;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.3) 0%, rgba(59, 130, 246, 0.15) 50%, transparent 100%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .lighting-effect-2 {
+            position: absolute;
+            top: 5rem;
+            right: 25%;
+            width: 20rem;
+            height: 20rem;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.25) 0%, rgba(34, 211, 238, 0.12) 50%, transparent 100%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: pulse 4s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        .lighting-effect-3 {
+            position: absolute;
+            bottom: 5rem;
+            left: 33.33%;
+            width: 18rem;
+            height: 18rem;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, rgba(99, 102, 241, 0.12) 50%, transparent 100%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: pulse 4s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        .lighting-effect-4 {
+            position: absolute;
+            top: 50%;
+            right: 16.67%;
+            width: 16rem;
+            height: 16rem;
+            background: radial-gradient(circle, rgba(20, 184, 166, 0.2) 0%, rgba(20, 184, 166, 0.1) 50%, transparent 100%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: pulse 4s ease-in-out infinite;
+            animation-delay: 3s;
+        }
+
+        /* Venue Elements */
+        .venue-elements {
+            position: absolute;
+            inset: 0;
+            opacity: 0.15;
+        }
+
+        .venue-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8rem;
+            background: linear-gradient(to bottom, rgba(147, 197, 253, 0.1) 0%, transparent 100%);
+        }
+
+        .venue-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 10rem;
+            background: linear-gradient(to top, rgba(30, 58, 138, 0.4) 0%, transparent 100%);
+        }
+
+        /* Glitter Container */
+        .glitter-container {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .glitter-large {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.8), 0 0 12px rgba(59, 130, 246, 0.5);
+            animation: glitter-large 4s ease-in-out infinite;
+        }
+
+        .glitter-medium {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #bfdbfe;
+            border-radius: 50%;
+            box-shadow: 0 0 4px rgba(147, 197, 253, 0.9), 0 0 8px rgba(59, 130, 246, 0.4);
+            animation: glitter-medium 3s ease-in-out infinite;
+        }
+
+        .glitter-small {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            background: #67e8f9;
+            border-radius: 50%;
+            box-shadow: 0 0 3px rgba(103, 232, 249, 0.9), 0 0 6px rgba(6, 182, 212, 0.5);
+            animation: glitter-small 2s ease-in-out infinite;
+        }
+
+        .sparkle {
+            position: absolute;
+            animation: sparkle 4s ease-in-out infinite;
+        }
+
+        .sparkle-inner {
+            width: 8px;
+            height: 8px;
+            position: relative;
+        }
+
+        .sparkle-center {
+            position: absolute;
+            inset: 0;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+
+        .sparkle-vertical {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 1px;
+            height: 8px;
+            background: white;
+            transform: translateX(-50%);
+        }
+
+        .sparkle-horizontal {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 8px;
+            height: 1px;
+            background: white;
+            transform: translateY(-50%);
+        }
+
+        /* Header */
+        .header {
+            position: relative;
+            z-index: 50;
+            border-bottom: 1px solid rgba(147, 197, 253, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .logo-highlight {
+            color: var(--tiffany);
+        }
+
+        .nav-menu {
+            display: none;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .nav-menu {
+                display: flex;
+            }
+        }
+
+        .nav-button {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: var(--font-weight-medium);
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0.25rem 0;
+        }
+
+        .nav-button:hover {
+            color: white;
+        }
+
+        .nav-button.active {
+            color: rgba(255, 255, 255, 0.9);
+            border-bottom: 2px solid var(--tiffany);
+            padding-bottom: 0.25rem;
+        }
+
+        .book-button {
+            background: linear-gradient(to right, var(--tiffany), #06b6d4);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            font-weight: var(--font-weight-medium);
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .book-button:hover {
+            background: linear-gradient(to right, rgba(10, 186, 181, 0.8), rgba(6, 182, 212, 0.8));
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Carousel Container */
+        .carousel-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 10rem);
+        }
+
+        /* Navigation Arrows */
+        .nav-arrow {
+            position: absolute;
+            z-index: 40;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-arrow.left {
+            left: 3rem;
+        }
+
+        .nav-arrow.right {
+            right: 3rem;
+        }
+
+        .nav-arrow-inner {
+            width: 5rem;
+            height: 5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav-arrow:hover .nav-arrow-inner {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: rgba(10, 186, 181, 0.3);
+            box-shadow: 0 0 20px rgba(10, 186, 181, 0.2);
+        }
+
+        .nav-arrow svg {
+            width: 2.5rem;
+            height: 2.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-arrow:hover svg {
+            transform: scale(1.1);
+        }
+
+        .nav-arrow-gradient {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-arrow.left .nav-arrow-gradient {
+            background: linear-gradient(to right, rgba(10, 186, 181, 0.2), transparent);
+        }
+
+        .nav-arrow.right .nav-arrow-gradient {
+            background: linear-gradient(to left, rgba(10, 186, 181, 0.2), transparent);
+        }
+
+        .nav-arrow:hover .nav-arrow-gradient {
+            opacity: 1;
+        }
+
+        /* Carousel Cards Container */
+        .carousel-cards-container {
+            position: relative;
+            width: 100%;
+            max-width: 90rem;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .carousel-cards {
+            position: relative;
+            height: 43.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Carousel Card */
+        .carousel-card {
+            position: absolute;
+            width: 31.25rem;
+            height: 40.625rem;
+            cursor: pointer;
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .carousel-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            transition: all 0.5s ease;
+        }
+
+        .carousel-card:hover .carousel-card-inner {
+            box-shadow: 0 25px 50px rgba(59, 130, 246, 0.4);
+        }
+
+        .carousel-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Card Overlays */
+        .card-overlay-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(30, 58, 138, 0.8), rgba(30, 58, 138, 0.2), transparent);
+        }
+
+        .card-overlay-color {
+            position: absolute;
+            inset: 0;
+            opacity: 0.6;
+        }
+
+        .card-overlay-color.blue-indigo {
+            background: linear-gradient(to bottom right, rgba(37, 99, 235, 0.2), rgba(99, 102, 241, 0.2));
+        }
+
+        .card-overlay-color.pink-blue {
+            background: linear-gradient(to bottom right, rgba(219, 39, 119, 0.2), rgba(37, 99, 235, 0.2));
+        }
+
+        .card-overlay-color.blue-cyan {
+            background: linear-gradient(to bottom right, rgba(59, 130, 246, 0.2), rgba(34, 211, 238, 0.2));
+        }
+
+        .card-overlay-color.teal-blue {
+            background: linear-gradient(to bottom right, rgba(13, 148, 136, 0.2), rgba(37, 99, 235, 0.2));
+        }
+
+        .card-overlay-color.indigo-blue {
+            background: linear-gradient(to bottom right, rgba(99, 102, 241, 0.2), rgba(37, 99, 235, 0.2));
+        }
+
+        /* Category Tag */
+        .category-tag {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+        }
+
+        .category-tag span {
+            color: white;
+            font-weight: var(--font-weight-medium);
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* Card Content */
+        .card-content {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            right: 2rem;
+            color: white;
+        }
+
+        .card-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            line-height: 1.2;
+        }
+
+        .card-subtitle {
+            font-size: 1.25rem;
+            color: var(--tiffany);
+            margin-bottom: 1rem;
+            font-weight: var(--font-weight-medium);
+            letter-spacing: 0.05em;
+        }
+
+        .card-description {
+            color: #e5e7eb;
+            font-size: 1.125rem;
+            line-height: 1.6;
+            max-width: 28rem;
+        }
+
+        /* Action Button */
+        .card-action-button {
+            margin-top: 1.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            background: none;
+            border: none;
+            color: white;
+            font-weight: var(--font-weight-medium);
+            font-size: 0.875rem;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(1rem);
+            transition: all 0.3s ease;
+        }
+
+        .carousel-card:hover .card-action-button {
+            opacity: 1;
+            transform: translateY(0);
+            background: rgba(59, 130, 246, 0.2);
+        }
+
+        /* Center Highlight */
+        .center-highlight {
+            position: absolute;
+            inset: 0;
+            border: 2px solid rgba(10, 186, 181, 0.5);
+            border-radius: 1.5rem;
+            animation: pulse-blue 2s ease-in-out infinite;
+        }
+
+        /* Hover Interaction */
+        .hover-interaction {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 186, 181, 0.2), transparent, transparent);
+            opacity: 0;
+            transition: all 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-card:hover .hover-interaction {
+            opacity: 1;
+        }
+
+        .hover-icon {
+            width: 6rem;
+            height: 6rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .carousel-card:hover .hover-icon {
+            transform: scale(1);
+        }
+
+        .hover-icon svg {
+            width: 3rem;
+            height: 3rem;
+            color: white;
+        }
+
+        /* Pagination */
+        .pagination {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .pagination-inner {
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+        }
+
+        .pagination-dots {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .pagination-dot {
+            background: none;
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pagination-dot.active {
+            width: 2rem;
+            height: 0.75rem;
+            background: var(--tiffany);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        .pagination-dot:not(.active) {
+            width: 0.75rem;
+            height: 0.75rem;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .pagination-dot:not(.active):hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Statistics */
+        .statistics {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            border-top: 1px solid rgba(147, 197, 253, 0.2);
+            padding: 2rem;
+        }
+
+        .statistics-content {
+            max-width: 72rem;
+            margin: 0 auto;
+        }
+
+        .statistics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .statistics-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .statistic-item {
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .statistic-item:hover {
+            transform: scale(1.05);
+        }
+
+        .statistic-number {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--tiffany);
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+            transition: transform 0.3s ease;
+        }
+
+        .statistic-item:hover .statistic-number {
+            transform: scale(1.1);
+        }
+
+        .statistic-label {
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 0.05em;
+            font-size: 0.875rem;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse-blue {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(10, 186, 181, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(10, 186, 181, 0.6);
+            }
+        }
+
+        @keyframes glitter-large {
+            0%, 100% {
+                transform: translateY(0px) scale(1) rotate(0deg);
+                opacity: 0.8;
+                filter: brightness(1);
+            }
+            25% {
+                transform: translateY(-15px) scale(1.2) rotate(90deg);
+                opacity: 1;
+                filter: brightness(1.5);
+            }
+            50% {
+                transform: translateY(-25px) scale(0.8) rotate(180deg);
+                opacity: 0.6;
+                filter: brightness(2);
+            }
+            75% {
+                transform: translateY(-10px) scale(1.1) rotate(270deg);
+                opacity: 0.9;
+                filter: brightness(1.2);
+            }
+        }
+
+        @keyframes glitter-medium {
+            0%, 100% {
+                transform: translateY(0px) scale(1) rotate(0deg);
+                opacity: 0.7;
+                filter: brightness(1);
+            }
+            33% {
+                transform: translateY(-20px) scale(1.3) rotate(120deg);
+                opacity: 1;
+                filter: brightness(1.8);
+            }
+            66% {
+                transform: translateY(-35px) scale(0.9) rotate(240deg);
+                opacity: 0.5;
+                filter: brightness(2.2);
+            }
+        }
+
+        @keyframes glitter-small {
+            0%, 100% {
+                transform: translateY(0px) scale(1) rotate(0deg);
+                opacity: 0.6;
+                filter: brightness(1);
+            }
+            50% {
+                transform: translateY(-30px) scale(1.5) rotate(180deg);
+                opacity: 1;
+                filter: brightness(2.5);
+            }
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .carousel-card {
+                width: 20rem;
+                height: 28rem;
+            }
+
+            .card-title {
+                font-size: 1.875rem;
+            }
+
+            .card-subtitle {
+                font-size: 1rem;
+            }
+
+            .card-description {
+                font-size: 1rem;
+            }
+
+            .nav-arrow.left {
+                left: 1rem;
+            }
+
+            .nav-arrow.right {
+                right: 1rem;
+            }
+
+            .nav-arrow-inner {
+                width: 3.5rem;
+                height: 3.5rem;
+            }
+
+            .nav-arrow svg {
+                width: 1.5rem;
+                height: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Background -->
+        <div class="background">
+            <!-- Stage Lighting Effects -->
+            <div class="lighting-effect-1"></div>
+            <div class="lighting-effect-2"></div>
+            <div class="lighting-effect-3"></div>
+            <div class="lighting-effect-4"></div>
+            
+            <!-- Venue Elements -->
+            <div class="venue-elements">
+                <div class="venue-top"></div>
+                <div class="venue-bottom"></div>
+            </div>
+
+            <!-- Glitter Effects -->
+            <div class="glitter-container" id="glitterContainer">
+                <!-- Glitter particles will be generated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Header -->
+        <!-- <header class="header glass-effect-blue">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-highlight">Event</span>Co
+                </div>
+                <nav class="nav-menu">
+                    <button class="nav-button active" data-page="home">SERVICES</button>
+                    <button class="nav-button" data-page="portfolio">PORTFOLIO</button>
+                    <button class="nav-button" data-page="about">ABOUT US</button>
+                    <button class="nav-button" data-page="blog">INSPIRATION</button>
+                </nav>
+                <button class="book-button" data-page="contacts">BOOK NOW</button>
+            </div>
+        </header> -->
+
+        <!-- Main Carousel -->
+        <div class="carousel-container">
+            <!-- Navigation Arrows -->
+            <button class="nav-arrow left" id="prevBtn">
+                <div class="nav-arrow-inner glass-effect-blue">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                </div>
+                <div class="nav-arrow-gradient"></div>
+            </button>
+
+            <button class="nav-arrow right" id="nextBtn">
+                <div class="nav-arrow-inner glass-effect-blue">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </div>
+                <div class="nav-arrow-gradient"></div>
+            </button>
+
+            <!-- Carousel Cards -->
+            <div class="carousel-cards-container">
+                <div class="carousel-cards" id="carouselCards">
+                    <!-- Cards will be generated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <div class="pagination-inner glass-effect-blue">
+                    <div class="pagination-dots" id="paginationDots">
+                        <!-- Dots will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <!-- <div class="statistics glass-effect-blue">
+            <div class="statistics-content">
+                <div class="statistics-grid">
+                    <div class="statistic-item">
+                        <div class="statistic-number">500+</div>
+                        <div class="statistic-label">Events Completed</div>
+                    </div>
+                    <div class="statistic-item">
+                        <div class="statistic-number">50+</div>
+                        <div class="statistic-label">Happy Clients</div>
+                    </div>
+                    <div class="statistic-item">
+                        <div class="statistic-number">15</div>
+                        <div class="statistic-label">Team Members</div>
+                    </div>
+                    <div class="statistic-item">
+                        <div class="statistic-number">24/7</div>
+                        <div class="statistic-label">Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <script>
+        // Slide data
+        const slides = [
+            {
+                id: 1,
+                title: "ME",
+                subtitle: "....",
+                description: "....",
+                image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1400&h=900&fit=crop",
+                category: "me",
+                colorClass: "blue-indigo"
+            },
+            {
+                id: 2,
+               title: "ME",
+                subtitle: "....",
+                description: "....",
+                image: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1400&h=900&fit=crop",
+                category: "Wedding",
+                colorClass: "pink-blue"
+            },
+            {
+                id: 3,
+               title: "ME",
+                subtitle: "....",
+                description: "....",
+                image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1400&h=900&fit=crop",
+                category: "Gala",
+                colorClass: "blue-cyan"
+            },
+            {
+                id: 4,
+               title: "ME",
+                subtitle: "....",
+                description: "....",
+                image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1400&h=900&fit=crop",
+                category: "Launch",
+                colorClass: "teal-blue"
+            },
+            {
+                id: 5,
+               title: "ME",
+                subtitle: "....",
+                description: "....",
+                image: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=1400&h=900&fit=crop",
+                category: "Party",
+                colorClass: "indigo-blue"
+            }
+        ];
+
+        // Global variables
+        let currentSlide = 0;
+        let autoAdvanceTimer;
+
+        // Initialize glitter effects
+        function createGlitterEffects() {
+            const container = document.getElementById('glitterContainer');
+            
+            // Large glitter particles
+            for (let i = 0; i < 25; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'glitter-large';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 4 + 's';
+                particle.style.animationDuration = (2 + Math.random() * 3) + 's';
+                container.appendChild(particle);
+            }
+
+            // Medium glitter particles
+            for (let i = 0; i < 35; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'glitter-medium';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 3 + 's';
+                particle.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+                container.appendChild(particle);
+            }
+
+            // Small glitter particles
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'glitter-small';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                particle.style.animationDuration = (1 + Math.random() * 1.5) + 's';
+                container.appendChild(particle);
+            }
+
+            // Floating sparkles
+            for (let i = 0; i < 20; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 5 + 's';
+                sparkle.style.animationDuration = (3 + Math.random() * 4) + 's';
+                
+                sparkle.innerHTML = `
+                    <div class="sparkle-inner">
+                        <div class="sparkle-center"></div>
+                        <div class="sparkle-vertical"></div>
+                        <div class="sparkle-horizontal"></div>
+                    </div>
+                `;
+                container.appendChild(sparkle);
+            }
+        }
+
+        // Calculate card position
+        function getCardPosition(index) {
+            const diff = index - currentSlide;
+            const totalSlides = slides.length;
+            
+            let normalizedDiff = diff;
+            if (Math.abs(diff) > totalSlides / 2) {
+                normalizedDiff = diff > 0 ? diff - totalSlides : diff + totalSlides;
+            }
+
+            const isCenter = normalizedDiff === 0;
+            const isVisible = Math.abs(normalizedDiff) <= 2;
+
+            if (!isVisible) return { display: 'none' };
+
+            const translateX = normalizedDiff * 520; // 520px spacing
+            const scale = isCenter ? 1 : 0.75;
+            const opacity = isCenter ? 1 : 0.5;
+            const zIndex = isCenter ? 30 : 20 - Math.abs(normalizedDiff);
+
+            return {
+                transform: `translateX(${translateX}px) scale(${scale})`,
+                opacity: opacity,
+                zIndex: zIndex,
+                display: 'block'
+            };
+        }
+
+        // Create carousel cards
+        function createCarouselCards() {
+            const container = document.getElementById('carouselCards');
+            container.innerHTML = '';
+
+            slides.forEach((slide, index) => {
+                const card = document.createElement('div');
+                card.className = 'carousel-card';
+                card.onclick = () => goToSlide(index);
+
+                const style = getCardPosition(index);
+                Object.assign(card.style, style);
+
+                const isCenter = (index - currentSlide) % slides.length === 0;
+
+                card.innerHTML = `
+                    <div class="carousel-card-inner">
+                        <img src="${slide.image}" alt="${slide.title}" loading="lazy">
+                        
+                        <div class="card-overlay-gradient"></div>
+                        <div class="card-overlay-color ${slide.colorClass}"></div>
+                        
+                        <div class="category-tag glass-effect-blue">
+                            <span>${slide.category.toUpperCase()}</span>
+                        </div>
+
+                        <div class="card-content">
+                            <h2 class="card-title text-shadow-soft">${slide.title}</h2>
+                            <h3 class="card-subtitle">${slide.subtitle}</h3>
+                            <p class="card-description">${slide.description}</p>
+                            <button class="card-action-button glass-effect-blue">Explore More</button>
+                        </div>
+
+                        ${isCenter ? '<div class="center-highlight"></div>' : ''}
+                        
+                        <div class="hover-interaction">
+                            <div class="hover-icon glass-effect-blue">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1.01M15 10h1.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // Create pagination dots
+        function createPaginationDots() {
+            const container = document.getElementById('paginationDots');
+            container.innerHTML = '';
+
+            slides.forEach((_, index) => {
+                const dot = document.createElement('button');
+                dot.className = `pagination-dot ${index === currentSlide ? 'active' : ''}`;
+                dot.onclick = () => goToSlide(index);
+                container.appendChild(dot);
+            });
+        }
+
+        // Update carousel display
+        function updateCarousel() {
+            const cards = document.querySelectorAll('.carousel-card');
+            cards.forEach((card, index) => {
+                const style = getCardPosition(index);
+                Object.assign(card.style, style);
+
+                // Update center highlight
+                const centerHighlight = card.querySelector('.center-highlight');
+                const isCenter = (index - currentSlide) % slides.length === 0;
+                
+                if (isCenter && !centerHighlight) {
+                    const highlight = document.createElement('div');
+                    highlight.className = 'center-highlight';
+                    card.querySelector('.carousel-card-inner').appendChild(highlight);
+                } else if (!isCenter && centerHighlight) {
+                    centerHighlight.remove();
+                }
+            });
+
+            // Update pagination dots
+            document.querySelectorAll('.pagination-dot').forEach((dot, index) => {
+                dot.className = `pagination-dot ${index === currentSlide ? 'active' : ''}`;
+            });
+        }
+
+        // Navigation functions
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        // Auto-advance functionality
+        function startAutoAdvance() {
+            autoAdvanceTimer = setInterval(nextSlide, 6000);
+        }
+
+        function stopAutoAdvance() {
+            clearInterval(autoAdvanceTimer);
+        }
+
+        function restartAutoAdvance() {
+            stopAutoAdvance();
+            startAutoAdvance();
+        }
+
+        // Event listeners
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            prevSlide();
+            restartAutoAdvance();
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            nextSlide();
+            restartAutoAdvance();
+        });
+
+        // Navigation menu functionality
+        document.querySelectorAll('[data-page]').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const page = e.target.getAttribute('data-page');
+                console.log(`Navigate to ${page} page`);
+                // Here you would implement page navigation
+                // For now, we'll just log the action
+            });
+        });
+
+        // Pause auto-advance on hover
+        document.querySelector('.carousel-container').addEventListener('mouseenter', stopAutoAdvance);
+        document.querySelector('.carousel-container').addEventListener('mouseleave', startAutoAdvance);
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            createGlitterEffects();
+            createCarouselCards();
+            createPaginationDots();
+            startAutoAdvance();
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            updateCarousel();
+        });
+    </script>
+</body>
+</html>
